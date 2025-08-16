@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Poster Generator</title>
+    <style>
+        /* --- Basic Styling & Layout --- */
+        :root {
+            --primary-color: #6a11cb;
+            --secondary-color: #2575fc;
+            --background-color: #f4f7f6;
+            --card-background: #ffffff;
+            --text-color: #333;
+            --light-text-color: #f9f9f9;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .container {
+            background: var(--card-background);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+        }
+
+        /* --- Form Styling --- */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.2);
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .color-picker-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        input[type="color"] {
+            width: 50px;
+            height: 50px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            padding: 0;
+        }
+        
+        /* --- Button Styling --- */
+        button {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--light-text-color);
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        /* --- Preview Section --- */
+        .preview-container {
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        #preview {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            box-sizing: border-box;
+            transition: all 0.4s ease;
+        }
+
+        #preview h2 {
+            font-size: 3vw;
+            margin: 0 0 1rem 0;
+            word-wrap: break-word;
+        }
+
+        #preview p {
+            font-size: 1.5vw;
+            margin: 0;
+            word-wrap: break-word;
+        }
+
+        /* --- Loader Spinner --- */
+        .loader {
+            width: 20px;
+            height: 20px;
+            border: 3px solid #FFF;
+            border-bottom-color: transparent;
+            border-radius: 50%;
+            display: inline-block;
+            box-sizing: border-box;
+            animation: rotation 1s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes rotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* --- Result Section --- */
+        #result {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        #result img {
+            max-width: 100%;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+        }
+
+        #result a {
+            display: inline-block;
+            margin-top: 1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Poster Generator</h1>
+        <form id="poster-form">
+            <div class="form-group">
+                <label for="title">Title</label>
+                <input type="text" id="title" name="title" value="My First Poster!" required>
+            </div>
+
+            <div class="form-group">
+                <label for="subtitle">Subtitle / Author</label>
+                <input type="text" id="subtitle" name="subtitle" value="Created with n8n" required>
+            </div>
+
+            <div class="form-group">
+                <label for="google_font">Font</label>
+                <select id="google_font" name="google_font">
+                    <option value="Roboto">Roboto</option>
+                    <option value="Montserrat">Montserrat</option>
+                    <option value="Poppins">Poppins</option>
+                    <option value="Playfair Display">Playfair Display</option>
+                    <option value="Lato">Lato</option>
+                </select>
+            </div>
+
+            <div class="form-group color-picker-group">
+                <div>
+                    <label for="bg_color">Background</label>
+                    <input type="color" id="bg_color" name="bg_color" value="#FFFFFF">
+                </div>
+                <div>
+                    <label for="text_color">Text</label>
+                    <input type="color" id="text_color" name="text_color" value="#000000">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="ratio">Dimensions</label>
+                <select id="ratio" name="ratio">
+                    <option value="instagram_post">Instagram Post (1:1)</option>
+                    <option value="instagram_story">Instagram Story (9:16)</option>
+                    <option value="youtube_thumbnail">YouTube Thumbnail (16:9)</option>
+                    <option value="pinterest_pin">Pinterest Pin (2:3)</option>
+                </select>
+            </div>
+
+            <button type="submit" id="submit-btn">
+                <span>Generate Poster</span>
+            </button>
+        </form>
+
+        <div id="result"></div>
+
+    </div>
+
+    <div class="preview-container">
+        <h1>Live Preview</h1>
+        <div id="preview">
+            <div>
+                <h2 id="preview-title">My First Poster!</h2>
+                <p id="preview-subtitle">Created with n8n</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- IMPORTANT: CONFIGURE THIS ---
+        const N8N_WEBHOOK_URL = "https://n8n-oregon.onrender.com/webhook-test/1f731ccc-56b4-49e4-af9a-bef8e888e8e0"; 
+        // --------------------------------
+
+        // --- Element Selectors ---
+        const form = document.getElementById('poster-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const resultDiv = document.getElementById('result');
+        
+        const preview = document.getElementById('preview');
+        const previewTitle = document.getElementById('preview-title');
+        const previewSubtitle = document.getElementById('preview-subtitle');
+
+        const titleInput = document.getElementById('title');
+        const subtitleInput = document.getElementById('subtitle');
+        const fontSelect = document.getElementById('google_font');
+        const bgColorPicker = document.getElementById('bg_color');
+        const textColorPicker = document.getElementById('text_color');
+        const ratioSelect = document.getElementById('ratio');
+
+        // --- Live Preview Logic ---
+        function updatePreview() {
+            // Update text content
+            previewTitle.textContent = titleInput.value || "Your Title";
+            previewSubtitle.textContent = subtitleInput.value || "Your Subtitle";
+
+            // Update colors
+            preview.style.backgroundColor = bgColorPicker.value;
+            preview.style.color = textColorPicker.value;
+
+            // Update font
+            // Dynamically load Google Font for preview
+            const selectedFont = fontSelect.value.replace(' ', '+');
+            const fontLink = document.getElementById('google-font-link');
+            if (fontLink) {
+                fontLink.href = `https://fonts.googleapis.com/css2?family=${selectedFont}&display=swap`;
+            } else {
+                const newLink = document.createElement('link');
+                newLink.id = 'google-font-link';
+                newLink.rel = 'stylesheet';
+                newLink.href = `https://fonts.googleapis.com/css2?family=${selectedFont}&display=swap`;
+                document.head.appendChild(newLink);
+            }
+            preview.style.fontFamily = `'${fontSelect.value}', sans-serif`;
+
+            // Update aspect ratio
+            const ratios = {
+                instagram_post: '1 / 1',
+                instagram_story: '9 / 16',
+                youtube_thumbnail: '16 / 9',
+                pinterest_pin: '2 / 3'
+            };
+            preview.style.aspectRatio = ratios[ratioSelect.value];
+        }
+
+        // --- Event Listeners for Live Preview ---
+        [titleInput, subtitleInput, fontSelect, bgColorPicker, textColorPicker, ratioSelect].forEach(element => {
+            element.addEventListener('input', updatePreview);
+            element.addEventListener('change', updatePreview);
+        });
+
+        // --- Form Submission Logic ---
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (N8N_WEBHOOK_URL === "YOUR_WEBHOOK_URL_HERE") {
+                alert("Please configure the N8N_WEBHOOK_URL in the script section!");
+                return;
+            }
+
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span>Generating...</span><span class="loader"></span>`;
+            resultDiv.innerHTML = '';
+
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+
+            try {
+                const response = await fetch(N8N_WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data),
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                
+                // Display the generated image
+                resultDiv.innerHTML = `
+                    <h3>Your Poster is Ready!</h3>
+                    <img src="${result.url}" alt="Generated Poster">
+                    <a href="${result.url}" target="_blank" download>Download Poster</a>
+                `;
+
+            } catch (error) {
+                console.error('Error:', error);
+                resultDiv.innerHTML = `<p style="color: red;">Something went wrong. Please check the console for details.</p>`;
+            } finally {
+                // Restore button state
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<span>Generate Poster</span>`;
+            }
+        });
+
+        // --- Initial Load ---
+        document.addEventListener('DOMContentLoaded', updatePreview);
+
+    </script>
+</body>
+</html>
